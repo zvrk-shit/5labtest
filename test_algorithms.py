@@ -202,6 +202,30 @@ class TestReverseInteger:
 
 
 # ======================================================================
+# 1.8. int_to_roman
+# ======================================================================
+class TestIntToRoman:
+    @pytest.mark.parametrize("x, expected", [
+        (1, "I"), (3, "III"), (4, "IV"), (9, "IX"), (14, "XIV"),
+        (40, "XL"), (58, "LVIII"), (90, "XC"), (400, "CD"),
+        (444, "CDXLIV"), (900, "CM"), (1994, "MCMXCIV"),
+        (2024, "MMXXIV"), (3999, "MMMCMXCIX"),
+    ])
+    def test_values(self, x, expected):
+        assert Algorithms.int_to_roman(x) == expected
+
+    @pytest.mark.parametrize("x", [0, -5, 4000])
+    def test_out_of_range_raises_value_error(self, x):
+        with pytest.raises(ValueError):
+            Algorithms.int_to_roman(x)
+
+    @pytest.mark.parametrize("bad", ["X", 3.5, None, True])
+    def test_non_int_raises_type_error(self, bad):
+        with pytest.raises(TypeError):
+            Algorithms.int_to_roman(bad)
+
+
+# ======================================================================
 # Статический класс нельзя инстанцировать (аналог static class в C#)
 # ======================================================================
 class TestStaticClass:

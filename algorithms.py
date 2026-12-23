@@ -176,3 +176,29 @@ class Algorithms:
         if result < int_min or result > int_max:
             return 0
         return result
+
+    # ------------------------------------------------------------------
+    # 1.8. Целое число в римской системе счисления
+    # ------------------------------------------------------------------
+    @staticmethod
+    def int_to_roman(x):
+        """
+        Вернуть римскую запись числа x. Поддерживается классический
+        диапазон римских чисел: от 1 до 3999 включительно.
+        """
+        if isinstance(x, bool) or not isinstance(x, int):
+            raise TypeError("x должно быть целым числом (int)")
+        if x < 1 or x > 3999:
+            raise ValueError("римская запись определена для чисел от 1 до 3999")
+        table = (
+            (1000, "M"), (900, "CM"), (500, "D"), (400, "CD"),
+            (100, "C"), (90, "XC"), (50, "L"), (40, "XL"),
+            (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I"),
+        )
+        parts = []
+        number = x
+        for value, symbol in table:
+            while number >= value:
+                parts.append(symbol)
+                number -= value
+        return "".join(parts)
