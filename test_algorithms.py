@@ -46,6 +46,32 @@ class TestSortArray:
 
 
 # ======================================================================
+# 1.2. is_palindrome
+# ======================================================================
+class TestIsPalindrome:
+    @pytest.mark.parametrize("text", [
+        "racecar",
+        "Racecar",                         # без учёта регистра
+        "А роза упала на лапу Азора",      # русский палиндром с пробелами
+        "No 'x' in Nixon",                 # знаки препинания игнорируются
+        "12321",                           # цифры
+        "a",                               # один символ
+        "",                                # пустая строка
+    ])
+    def test_palindromes(self, text):
+        assert Algorithms.is_palindrome(text) is True
+
+    @pytest.mark.parametrize("text", ["hello", "ab", "123", "Python"])
+    def test_not_palindromes(self, text):
+        assert Algorithms.is_palindrome(text) is False
+
+    @pytest.mark.parametrize("bad", [None, 12321, ["a", "b", "a"], True])
+    def test_non_string_raises_type_error(self, bad):
+        with pytest.raises(TypeError):
+            Algorithms.is_palindrome(bad)
+
+
+# ======================================================================
 # Статический класс нельзя инстанцировать (аналог static class в C#)
 # ======================================================================
 class TestStaticClass:
