@@ -115,6 +115,33 @@ class TestFibonacci:
 
 
 # ======================================================================
+# 1.5. find_substring
+# ======================================================================
+class TestFindSubstring:
+    @pytest.mark.parametrize("text, pattern, expected", [
+        ("hello world", "world", 6),       # вхождение в конце
+        ("hello", "hello", 0),             # вся строка
+        ("hello", "lo", 3),
+        ("hello", "", 0),                  # пустой образец
+        ("", "", 0),                       # обе пустые
+        ("aaaa", "aa", 0),                 # первое из нескольких
+        ("ababc", "abc", 2),               # после частичного совпадения
+        ("hello", "xyz", -1),              # нет вхождения
+        ("", "a", -1),                     # образец длиннее строки
+        ("abc", "abcd", -1),               # образец длиннее (частичное совпадение)
+    ])
+    def test_search(self, text, pattern, expected):
+        assert Algorithms.find_substring(text, pattern) == expected
+
+    @pytest.mark.parametrize("text, pattern", [
+        (None, "a"), ("abc", None), (123, "1"), ("abc", 1),
+    ])
+    def test_non_string_raises_type_error(self, text, pattern):
+        with pytest.raises(TypeError):
+            Algorithms.find_substring(text, pattern)
+
+
+# ======================================================================
 # Статический класс нельзя инстанцировать (аналог static class в C#)
 # ======================================================================
 class TestStaticClass:

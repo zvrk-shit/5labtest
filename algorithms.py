@@ -98,3 +98,28 @@ class Algorithms:
         for _ in range(n):
             a, b = b, a + b
         return a
+
+    # ------------------------------------------------------------------
+    # 1.5. Поиск подстроки в строке (наивный алгоритм)
+    # ------------------------------------------------------------------
+    @staticmethod
+    def find_substring(text, pattern):
+        """
+        Вернуть индекс первого вхождения pattern в text или -1,
+        если вхождения нет. Пустой образец находится в позиции 0
+        (как ``str.find`` в Python и ``IndexOf`` в C#).
+        """
+        if not isinstance(text, str) or not isinstance(pattern, str):
+            raise TypeError("text и pattern должны быть строками (str)")
+        n, m = len(text), len(pattern)
+        if m == 0:
+            return 0
+        if m > n:
+            return -1
+        for i in range(n - m + 1):
+            j = 0
+            while j < m and text[i + j] == pattern[j]:
+                j += 1
+            if j == m:
+                return i
+        return -1
