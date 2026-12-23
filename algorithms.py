@@ -80,3 +80,21 @@ class Algorithms:
         for i in range(2, n + 1):
             result *= i
         return result
+
+    # ------------------------------------------------------------------
+    # 1.4. Число Фибоначчи на указанной позиции
+    # ------------------------------------------------------------------
+    @staticmethod
+    def fibonacci(n):
+        """
+        Вернуть число Фибоначчи F(n), где F(0) = 0, F(1) = 1,
+        F(n) = F(n-1) + F(n-2). Итеративный алгоритм, O(n) времени.
+        """
+        if isinstance(n, bool) or not isinstance(n, int):
+            raise TypeError("n должно быть целым числом (int)")
+        if n < 0:
+            raise ValueError("позиция не может быть отрицательной")
+        a, b = 0, 1
+        for _ in range(n):
+            a, b = b, a + b
+        return a

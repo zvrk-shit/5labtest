@@ -94,6 +94,27 @@ class TestFactorial:
 
 
 # ======================================================================
+# 1.4. fibonacci
+# ======================================================================
+class TestFibonacci:
+    @pytest.mark.parametrize("n, expected", [
+        (0, 0), (1, 1), (2, 1), (3, 2), (6, 8),
+        (10, 55), (15, 610), (20, 6765),
+    ])
+    def test_values(self, n, expected):
+        assert Algorithms.fibonacci(n) == expected
+
+    def test_negative_raises_value_error(self):
+        with pytest.raises(ValueError):
+            Algorithms.fibonacci(-1)
+
+    @pytest.mark.parametrize("bad", [2.5, "10", None, False])
+    def test_non_int_raises_type_error(self, bad):
+        with pytest.raises(TypeError):
+            Algorithms.fibonacci(bad)
+
+
+# ======================================================================
 # Статический класс нельзя инстанцировать (аналог static class в C#)
 # ======================================================================
 class TestStaticClass:
