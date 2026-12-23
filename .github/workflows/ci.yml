@@ -1,0 +1,39 @@
+name: CI
+
+# Запуск при каждой отправке коммитов и для pull request в main
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+# Конвейеру достаточно прав на чтение кода
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      # Проверить все версии, даже если на одной из них есть ошибка
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Get code from repo
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      # Сборка: компиляция исходного кода в байт-код
+      - name: Build
+        run: python -m compileall -f algorithms.py test_algorithms.py
+
+      - name: Run tests
+        run: python -m pytest -v
