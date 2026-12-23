@@ -142,7 +142,7 @@ class Algorithms:
         if n % 2 == 0:
             return n == 2
         divisor = 3
-        while divisor * divisor <= n:
+        while divisor * divisor < n:
             if n % divisor == 0:
                 return False
             divisor += 2
