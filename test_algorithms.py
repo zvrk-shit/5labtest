@@ -164,6 +164,44 @@ class TestIsPrime:
 
 
 # ======================================================================
+# 1.7. reverse_integer
+# ======================================================================
+class TestReverseInteger:
+    @pytest.mark.parametrize("x, expected", [
+        (123, 321),
+        (-123, -321),
+        (-120, -21),                       # пример из задания
+        (120, 21),                         # ноль в конце отбрасывается
+        (100, 1),
+        (0, 0),
+        (7, 7),
+        (-7, -7),
+        (1463847412, 2147483641),          # помещается в 32 бита (граница)
+    ])
+    def test_values(self, x, expected):
+        assert Algorithms.reverse_integer(x) == expected
+
+    @pytest.mark.parametrize("x", [
+        1534236469,                        # разворот: 9646324351 - переполнение
+        -1534236469,
+        2147483647,                        # разворот: 7463847412 - переполнение
+        -2147483648,                       # разворот по модулю - переполнение
+    ])
+    def test_overflow_returns_zero(self, x):
+        assert Algorithms.reverse_integer(x) == 0
+
+    @pytest.mark.parametrize("x", [2147483648, -2147483649])
+    def test_input_out_of_32bit_raises_value_error(self, x):
+        with pytest.raises(ValueError):
+            Algorithms.reverse_integer(x)
+
+    @pytest.mark.parametrize("bad", ["123", 12.3, None, True])
+    def test_non_int_raises_type_error(self, bad):
+        with pytest.raises(TypeError):
+            Algorithms.reverse_integer(bad)
+
+
+# ======================================================================
 # Статический класс нельзя инстанцировать (аналог static class в C#)
 # ======================================================================
 class TestStaticClass:

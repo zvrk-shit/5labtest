@@ -147,3 +147,32 @@ class Algorithms:
                 return False
             divisor += 2
         return True
+
+    # ------------------------------------------------------------------
+    # 1.7. Разворот цифр 32-битного целого числа
+    # ------------------------------------------------------------------
+    @staticmethod
+    def reverse_integer(x):
+        """
+        Вернуть 32-битное целое x с цифрами в обратном порядке.
+
+        Примеры: 123 -> 321, -120 -> -21. Если развёрнутое число выходит
+        за пределы signed 32 bit [-2**31, 2**31 - 1], возвращается 0.
+        Если само x не помещается в 32 бита - это нарушение контракта
+        метода, выбрасывается ``ValueError``.
+        """
+        if isinstance(x, bool) or not isinstance(x, int):
+            raise TypeError("x должно быть целым числом (int)")
+        int_min, int_max = -(2 ** 31), 2 ** 31 - 1
+        if x < int_min or x > int_max:
+            raise ValueError("x должно быть 32-битным целым числом")
+        sign = -1 if x < 0 else 1
+        number = abs(x)
+        reversed_number = 0
+        while number != 0:
+            reversed_number = reversed_number * 10 + number % 10
+            number //= 10
+        result = sign * reversed_number
+        if result < int_min or result > int_max:
+            return 0
+        return result
