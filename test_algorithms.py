@@ -142,6 +142,28 @@ class TestFindSubstring:
 
 
 # ======================================================================
+# 1.6. is_prime
+# ======================================================================
+class TestIsPrime:
+    @pytest.mark.parametrize("n", [2, 3, 5, 29, 97, 7919])
+    def test_primes(self, n):
+        assert Algorithms.is_prime(n) is True
+
+    @pytest.mark.parametrize("n", [
+        0, 1, -7,                          # меньше двух
+        4, 100,                            # чётные составные
+        9, 25, 49, 91,                     # нечётные составные
+    ])
+    def test_not_primes(self, n):
+        assert Algorithms.is_prime(n) is False
+
+    @pytest.mark.parametrize("bad", [7.0, "7", None, True])
+    def test_non_int_raises_type_error(self, bad):
+        with pytest.raises(TypeError):
+            Algorithms.is_prime(bad)
+
+
+# ======================================================================
 # Статический класс нельзя инстанцировать (аналог static class в C#)
 # ======================================================================
 class TestStaticClass:

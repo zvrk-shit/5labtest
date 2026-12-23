@@ -123,3 +123,27 @@ class Algorithms:
             if j == m:
                 return i
         return -1
+
+    # ------------------------------------------------------------------
+    # 1.6. Проверка числа на простоту
+    # ------------------------------------------------------------------
+    @staticmethod
+    def is_prime(n):
+        """
+        Проверить, является ли целое число простым.
+
+        Перебираются только нечётные делители до sqrt(n): O(sqrt(n)).
+        Числа меньше 2 простыми не являются.
+        """
+        if isinstance(n, bool) or not isinstance(n, int):
+            raise TypeError("n должно быть целым числом (int)")
+        if n < 2:
+            return False
+        if n % 2 == 0:
+            return n == 2
+        divisor = 3
+        while divisor * divisor <= n:
+            if n % divisor == 0:
+                return False
+            divisor += 2
+        return True
