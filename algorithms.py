@@ -65,3 +65,18 @@ class Algorithms:
             raise TypeError("text должен быть строкой (str)")
         cleaned = "".join(ch.lower() for ch in text if ch.isalnum())
         return cleaned == cleaned[::-1]
+
+    # ------------------------------------------------------------------
+    # 1.3. Факториал целого числа
+    # ------------------------------------------------------------------
+    @staticmethod
+    def factorial(n):
+        """Вернуть n! для n >= 0. По определению 0! = 1."""
+        if isinstance(n, bool) or not isinstance(n, int):
+            raise TypeError("n должно быть целым числом (int)")
+        if n < 0:
+            raise ValueError("факториал не определён для отрицательных чисел")
+        result = 1
+        for i in range(2, n + 1):
+            result *= i
+        return result

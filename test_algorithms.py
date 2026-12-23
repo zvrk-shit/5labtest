@@ -72,6 +72,28 @@ class TestIsPalindrome:
 
 
 # ======================================================================
+# 1.3. factorial
+# ======================================================================
+class TestFactorial:
+    @pytest.mark.parametrize("n, expected", [
+        (0, 1), (1, 1), (2, 2), (5, 120), (10, 3628800),
+        (20, 2432902008176640000),
+    ])
+    def test_values(self, n, expected):
+        assert Algorithms.factorial(n) == expected
+
+    @pytest.mark.parametrize("n", [-1, -100])
+    def test_negative_raises_value_error(self, n):
+        with pytest.raises(ValueError):
+            Algorithms.factorial(n)
+
+    @pytest.mark.parametrize("bad", [5.0, "5", None, True, [5]])
+    def test_non_int_raises_type_error(self, bad):
+        with pytest.raises(TypeError):
+            Algorithms.factorial(bad)
+
+
+# ======================================================================
 # Статический класс нельзя инстанцировать (аналог static class в C#)
 # ======================================================================
 class TestStaticClass:
